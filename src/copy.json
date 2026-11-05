@@ -1,0 +1,162 @@
+{
+  "extension": {
+    "title": "Scriberman",
+    "description": "Control Scriberman recordings and sessions from Tinycast."
+  },
+  "commands": {
+    "quick-start": {
+      "title": "Quick start",
+      "description": "Start a recording with your last-used capture settings."
+    },
+    "stop": {
+      "title": "Stop recording",
+      "description": "Stop the current recording."
+    },
+    "start-with-options": {
+      "title": "Start with options",
+      "description": "Choose capture sources, a title and tags before recording."
+    },
+    "start-from-calendar": {
+      "title": "Start from calendar",
+      "description": "Start a recording for a suggested calendar event."
+    },
+    "rename-and-tag": {
+      "title": "Rename or tag while recording",
+      "description": "Change the title or add tags to the current recording."
+    },
+    "sessions": {
+      "title": "List sessions",
+      "description": "Search sessions and open, copy or export their contents."
+    },
+    "copy-latest-transcript": {
+      "title": "Copy latest transcript",
+      "description": "Copy the transcript from the latest session with a transcript."
+    },
+    "copy-latest-ai-result": {
+      "title": "Copy latest AI result",
+      "description": "Copy the last AI result from the latest session with a transcript."
+    },
+    "run-ai-prompt": {
+      "title": "Run AI prompt",
+      "description": "Run a saved AI prompt on a session transcript."
+    },
+    "import-audio": {
+      "title": "Import audio",
+      "description": "Import an audio file for transcription in Scriberman."
+    }
+  },
+  "preferences": {
+    "port": {
+      "title": "Scriberman API port",
+      "description": "Use the port shown under Tinycast extension in Scriberman Settings."
+    }
+  },
+  "clientName": "Scriberman for Tinycast",
+  "pairingWaiting": "Approve the pairing request in Scriberman",
+  "pairingRetrying": "Retrying pairing. Approve the new request in Scriberman",
+  "pairingSucceeded": "Paired with Scriberman",
+  "pairingExpired": "Pairing expired. Run the command again to retry.",
+  "pairAgain": "To pair again, remove and reinstall the extension in Tinycast, then run a Scriberman command.",
+  "connection": {
+    "noResponse": "No response from Scriberman. Check that Scriberman is open and the Tinycast extension is enabled with the matching port.",
+    "forbiddenCaller": "Scriberman refused the request from Tinycast.",
+    "invalidPort": "Invalid Scriberman API port",
+    "invalidResponse": "Invalid JSON response from Scriberman",
+    "invalidResponseSignature": "Scriberman response signature is missing or invalid",
+    "invalidStoredCredentials": "Invalid stored pairing credentials",
+    "invalidPairingSecret": "Invalid pairing secret",
+    "invalidClientId": "Invalid pairing client ID",
+    "invalidRequestTarget": "Invalid Scriberman request target",
+    "invalidTimestamp": "Invalid request timestamp",
+    "invalidNonceLength": "Invalid request nonce length"
+  },
+  "recording": {
+    "starting": "Starting recording",
+    "started": "Recording started",
+    "stopping": "Stopping recording",
+    "stopped": "Recording stopped",
+    "start": "Start recording",
+    "capture": "Capturing",
+    "microphoneOnly": "Recording started with microphone only",
+    "title": "Title",
+    "titlePlaceholder": "Optional recording title",
+    "microphone": "Microphone",
+    "appAudio": "App audio",
+    "screen": "Record screen",
+    "screenCapture": "Screen",
+    "display": "Display",
+    "defaultMicrophone": "Default microphone",
+    "noAppAudio": "No app audio",
+    "tags": "Tags",
+    "appliedTags": "Applied tags",
+    "noAppliedTags": "No tags applied",
+    "tagsToAdd": "Tags to add",
+    "saveChanges": "Save changes",
+    "updated": "Recording updated",
+    "noChanges": "Change the title or add a tag before saving.",
+    "emptyTitle": "Enter a title for the recording.",
+    "noRecording": "No recording is in progress."
+  },
+  "calendar": {
+    "suggestionsOff": "Calendar suggestions are off in Scriberman.",
+    "noSuggestions": "No calendar suggestions are available."
+  },
+  "sessions": {
+    "search": "Search titles and transcripts",
+    "allTags": "All tags",
+    "noSessions": "No sessions found.",
+    "noMatches": "No sessions match your search or tag filter.",
+    "loadMore": "Load more",
+    "open": "Open in Scriberman",
+    "reveal": "Reveal in Finder",
+    "copyTranscript": "Copy transcript",
+    "copyAIResults": "Copy AI results",
+    "export": "Export transcript",
+    "exportWaiting": "Choose where to save the transcript in Scriberman.",
+    "exportSaved": "Transcript saved",
+    "exportCancelled": "Export cancelled",
+    "exportFailed": "Transcript export failed",
+    "exportUnknown": "Export outcome unknown. Check the save dialog in Scriberman or the destination folder.",
+    "status": {
+      "recording": "Recording",
+      "recorded": "Recorded",
+      "converting": "Converting",
+      "transcribing": "Transcribing",
+      "retranscribing": "Transcribing again",
+      "done": "Done",
+      "error": "Error"
+    }
+  },
+  "clipboard": {
+    "transcriptCopied": "Transcript copied",
+    "aiResultCopied": "AI result copied",
+    "aiResultsCopied": "AI results copied",
+    "noLatestSession": "No finished session has a transcript.",
+    "noTranscript": "The session has no transcript yet.",
+    "noAIResults": "This session has no AI results yet.",
+    "noLatestAIResult": "The latest session has no AI results yet."
+  },
+  "ai": {
+    "searchPrompts": "Search saved prompts",
+    "noPrompts": "No saved AI prompts in Scriberman.",
+    "chooseSession": "Choose session",
+    "latestSession": "Latest session",
+    "noSessions": "No sessions available.",
+    "runPrompt": "Run prompt",
+    "running": "Running prompt",
+    "result": "AI result",
+    "copyResult": "Copy AI result",
+    "resultMissing": "The prompt finished, but its result is missing from the session.",
+    "pollingEnded": "Stopped checking for the result. Check the session in Scriberman."
+  },
+  "audioImport": {
+    "file": "Audio file",
+    "submit": "Import audio",
+    "fileRequired": "Choose an audio file to import.",
+    "fileTooLarge": "Choose an audio file that is 200 MB or smaller.",
+    "fileReadFailed": "Could not read the audio file.",
+    "uploading": "Importing audio",
+    "accepted": "Audio import queued",
+    "openSession": "Open imported session in Scriberman"
+  }
+}

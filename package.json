@@ -1,0 +1,80 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "scriberman",
+  "title": "Scriberman",
+  "description": "Control Scriberman recordings and sessions from Tinycast.",
+  "icon": "extension-icon.png",
+  "author": "stas",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsc -p tsconfig.test.json && node --test .test-build/test/*.test.js",
+    "sync-copy": "node scripts/sync-manifest-copy.mjs",
+    "build": "node scripts/sync-manifest-copy.mjs --check && ray build -e dist -o dist && node scripts/package-build.mjs"
+  },
+  "dependencies": {
+    "@raycast/api": "2.11.1"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/node": "26.6.5",
+    "@types/react": "19.3.0"
+  },
+  "commands": [
+    {
+      "name": "quick-start",
+      "title": "Quick start",
+      "description": "Start a recording with your last-used capture settings.",
+      "mode": "no-view"
+    },
+    {
+      "name": "stop",
+      "title": "Stop recording",
+      "description": "Stop the current recording.",
+      "mode": "no-view"
+    },
+    {
+      "name": "start-with-options",
+      "title": "Start with options",
+      "description": "Choose capture sources, a title and tags before recording.",
+      "mode": "view"
+    },
+    {
+      "name": "sessions",
+      "title": "List sessions",
+      "description": "Search sessions and open, copy or export their contents.",
+      "mode": "view"
+    },
+    {
+      "name": "copy-latest-transcript",
+      "title": "Copy latest transcript",
+      "description": "Copy the transcript from the latest session with a transcript.",
+      "mode": "no-view"
+    },
+    {
+      "name": "copy-latest-ai-result",
+      "title": "Copy latest AI result",
+      "description": "Copy the last AI result from the latest session with a transcript.",
+      "mode": "no-view"
+    },
+    {
+      "name": "run-ai-prompt",
+      "title": "Run AI prompt",
+      "description": "Run a saved AI prompt on a session transcript.",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "port",
+      "title": "Scriberman API port",
+      "description": "Use the port shown under Tinycast extension in Scriberman Settings.",
+      "type": "textfield",
+      "required": false,
+      "default": "47615"
+    }
+  ]
+}
