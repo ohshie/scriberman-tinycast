@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import type { RecordingSession, ScribermanClient } from "./api/client";
 import { createClient } from "./api/runtime";
 import { errorMessage } from "./error-message";
-import { recordingUpdate, tagsToAdd, type RecordingEditValues } from "./recording-update";
+import { currentRecording, recordingUpdate, tagsToAdd, type RecordingEditValues } from "./recording-update";
 import { strings } from "./strings";
 
 const navigationTitle = strings.commands["rename-and-tag"].title;
@@ -20,16 +20,16 @@ export default function Command() {
     async function load() {
       try {
         const client = (clientRef.current ??= createClient());
-        const status = await client.status();
+        const recording = currentRecording(await client.status());
         if (!active) return;
-        if (status.state !== "recording" || !status.session) {
+        if (!recording) {
           setSession(null);
           return;
         }
         const { tags } = await client.captureOptions();
         if (active) {
           setAssignable(tags);
-          setSession(status.session);
+          setSession(recording);
         }
       } catch (error) {
         if (active) setLoadError(errorMessage(error));
@@ -86,8 +86,7 @@ function EditRecording({
     savePending.current = true;
     setSaving(true);
     try {
-      const status = await client.status();
-      const current = status.state === "recording" ? status.session : null;
+      const current = currentRecording(await client.status());
       if (current?.id !== session.id) {
         onRecordingChanged(current);
         return;

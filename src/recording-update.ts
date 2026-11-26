@@ -1,4 +1,9 @@
-import type { RecordingSession, UpdateRecordingOptions } from "./api/client";
+import type { RecordingSession, RecordingStatus, UpdateRecordingOptions } from "./api/client";
+
+// Scriberman accepts title and tag edits while the recording runs or is paused.
+export function currentRecording(status: RecordingStatus): RecordingSession | null {
+  return status.state === "recording" || status.state === "paused" ? status.session : null;
+}
 
 export type RecordingEditValues = { title?: string; tagIds?: string[] };
 

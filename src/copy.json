@@ -12,6 +12,14 @@
       "title": "Stop recording",
       "description": "Stop the current recording."
     },
+    "pause-recording": {
+      "title": "Pause recording",
+      "description": "Pause the current recording."
+    },
+    "resume-recording": {
+      "title": "Resume recording",
+      "description": "Resume the paused recording."
+    },
     "start-with-options": {
       "title": "Start with options",
       "description": "Choose capture sources, a title and tags before recording."
@@ -75,6 +83,10 @@
     "started": "Recording started",
     "stopping": "Stopping recording",
     "stopped": "Recording stopped",
+    "pausing": "Pausing recording",
+    "paused": "Recording paused",
+    "resuming": "Resuming recording",
+    "resumed": "Recording resumed",
     "start": "Start recording",
     "capture": "Capturing",
     "microphoneOnly": "Recording started with microphone only",

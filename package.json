@@ -37,6 +37,18 @@
       "mode": "no-view"
     },
     {
+      "name": "pause-recording",
+      "title": "Pause recording",
+      "description": "Pause the current recording.",
+      "mode": "no-view"
+    },
+    {
+      "name": "resume-recording",
+      "title": "Resume recording",
+      "description": "Resume the paused recording.",
+      "mode": "no-view"
+    },
+    {
       "name": "start-with-options",
       "title": "Start with options",
       "description": "Choose capture sources, a title and tags before recording.",

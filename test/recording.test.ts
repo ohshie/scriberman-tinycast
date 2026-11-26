@@ -4,9 +4,11 @@ import { ScribermanAPIError, ScribermanClient } from "../src/api/client";
 import { captureChoice, captureDefaults, defaultCaptureOption } from "../src/capture-options";
 import { errorMessage } from "../src/error-message";
 import { recordingStarted } from "../src/recording-feedback";
-import { recordingUpdate, tagsToAdd } from "../src/recording-update";
+import { pauseResumeFailure } from "../src/pause-resume";
+import { currentRecording, recordingUpdate, tagsToAdd } from "../src/recording-update";
 import { strings } from "../src/strings";
 import { credentials, FakeScriberman } from "./fake-scriberman";
+import manifest from "../package.json";
 
 function fixture() {
   const server = new FakeScriberman();
@@ -283,3 +285,73 @@ for (const [status, code, message] of [
     assert.equal(server.calls.length, 1);
   });
 }
+
+for (const [label, target] of [["pause", "pause"], ["resume", "resume"]] as const) {
+  test(`${label} sends an empty signed POST and returns the session`, async () => {
+    const { client, server } = fixture();
+    server.body = Buffer.from(JSON.stringify({ session }));
+    const request = label === "pause" ? client.pauseRecording() : client.resumeRecording();
+    assert.deepEqual(await request, { session });
+    assert.equal(server.calls[0].url, `http://127.0.0.1:47615/v1/recordings/${target}`);
+    assert.equal(server.calls[0].request.method, "POST");
+    assert.equal(server.calls[0].request.body, undefined);
+    assert.equal(server.calls.length, 1);
+  });
+
+  test(`${label} shows the existing no-recording copy for not_recording`, async () => {
+    const { client, server } = fixture();
+    server.status = 409;
+    server.body = Buffer.from(JSON.stringify({ code: "not_recording", message: "Server text" }));
+    const request = label === "pause" ? client.pauseRecording() : client.resumeRecording();
+    await assert.rejects(request, (error: unknown) => {
+      assert.equal(pauseResumeFailure(error), strings.recording.noRecording);
+      return true;
+    });
+  });
+}
+
+test("resume_failed shows Scriberman's message as is", async () => {
+  const { client, server } = fixture();
+  server.status = 500;
+  server.body = Buffer.from(JSON.stringify({ code: "resume_failed", message: "Recording could not be resumed." }));
+  await assert.rejects(client.resumeRecording(), (error: unknown) => {
+    assert.ok(error instanceof ScribermanAPIError);
+    assert.equal(error.status, 500);
+    assert.equal(error.code, "resume_failed");
+    assert.equal(pauseResumeFailure(error), "Recording could not be resumed.");
+    return true;
+  });
+});
+
+test("pause and resume use the maintainer's copy", () => {
+  assert.deepEqual(strings.commands["pause-recording"], {
+    title: "Pause recording",
+    description: "Pause the current recording.",
+  });
+  assert.deepEqual(strings.commands["resume-recording"], {
+    title: "Resume recording",
+    description: "Resume the paused recording.",
+  });
+  assert.equal(strings.recording.pausing, "Pausing recording");
+  assert.equal(strings.recording.paused, "Recording paused");
+  assert.equal(strings.recording.resuming, "Resuming recording");
+  assert.equal(strings.recording.resumed, "Recording resumed");
+  for (const name of ["pause-recording", "resume-recording"]) {
+    const command = manifest.commands.find((entry) => entry.name === name);
+    assert.deepEqual(command, { name, ...strings.commands[name as "pause-recording"], mode: "no-view" });
+  }
+});
+
+test("status accepts paused, and rename or tag edits a paused recording", async () => {
+  const { client, server } = fixture();
+  const paused = { state: "paused", session, capture: { microphoneUid: null, appBundleId: null, displayId: null } };
+  server.body = Buffer.from(JSON.stringify(paused));
+  const status = await client.status();
+  assert.deepEqual(status, paused);
+  assert.deepEqual(currentRecording(status), session);
+  assert.equal(currentRecording({ ...paused, state: "recording" }), session);
+  for (const state of ["idle", "starting", "stopping"] as const) {
+    assert.equal(currentRecording({ ...paused, state }), null);
+  }
+  assert.equal(currentRecording({ state: "paused", session: null, capture: null }), null);
+});

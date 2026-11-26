@@ -1,6 +1,6 @@
 # Scriberman for Tinycast
 
-The extension provides Quick start, Stop recording, Start with options, List sessions, Copy latest transcript, Copy latest AI result and Run AI prompt.
+The extension provides Quick start, Stop recording, Pause recording, Resume recording, Start with options, List sessions, Copy latest transcript, Copy latest AI result and Run AI prompt.
 
 ## Install from GitHub
 

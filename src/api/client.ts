@@ -123,7 +123,7 @@ export interface RecordingStart {
 }
 
 export interface RecordingStatus {
-  state: "idle" | "starting" | "recording" | "stopping";
+  state: "idle" | "starting" | "recording" | "paused" | "stopping";
   session: RecordingSession | null;
   capture: CaptureSources | null;
 }
@@ -235,6 +235,14 @@ export class ScribermanClient {
 
   stopRecording(): Promise<{ session: RecordingSession }> {
     return this.request({ method: "POST", target: "/v1/recordings/stop" });
+  }
+
+  pauseRecording(): Promise<{ session: RecordingSession }> {
+    return this.request({ method: "POST", target: "/v1/recordings/pause" });
+  }
+
+  resumeRecording(): Promise<{ session: RecordingSession }> {
+    return this.request({ method: "POST", target: "/v1/recordings/resume" });
   }
 
   updateCurrentRecording(options: UpdateRecordingOptions): Promise<{ session: RecordingSession }> {
