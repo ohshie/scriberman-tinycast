@@ -55,6 +55,18 @@
       "mode": "view"
     },
     {
+      "name": "start-from-calendar",
+      "title": "Start from calendar",
+      "description": "Start a recording for a suggested calendar event.",
+      "mode": "view"
+    },
+    {
+      "name": "rename-and-tag",
+      "title": "Rename or tag while recording",
+      "description": "Change the title or add tags to the current recording.",
+      "mode": "view"
+    },
+    {
       "name": "sessions",
       "title": "List sessions",
       "description": "Search sessions and open, copy or export their contents.",
@@ -76,6 +88,12 @@
       "name": "run-ai-prompt",
       "title": "Run AI prompt",
       "description": "Run a saved AI prompt on a session transcript.",
+      "mode": "view"
+    },
+    {
+      "name": "import-audio",
+      "title": "Import audio",
+      "description": "Import an audio file for transcription in Scriberman.",
       "mode": "view"
     }
   ],
